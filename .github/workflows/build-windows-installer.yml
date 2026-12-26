@@ -16,7 +16,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
       - name: Build Windows executable
-        run: pyinstaller --noconfirm --clean --windowed --name ContentPilot --add-data "assets;assets" app/main.py
+        run: pyinstaller --noconfirm --clean --onefile --windowed --name ContentPilot --add-data "assets;assets" app/main.py
       - name: Install Inno Setup
         run: choco install innosetup --yes --no-progress
       - name: Build installer
